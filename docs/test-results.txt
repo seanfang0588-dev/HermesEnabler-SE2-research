@@ -1,0 +1,15 @@
+Ultra layout choices and unverified-build guard passed
+PASS: 8 query diagnostic tests, existing layout checks, and C recovery checks.
+test_called_consumer_failure_records_real_result_and_errno (test_query_diagnostics.QueryDiagnosticsTests.test_called_consumer_failure_records_real_result_and_errno) ... ok
+test_empty_token_is_explicit_without_changing_legacy_call_behavior (test_query_diagnostics.QueryDiagnosticsTests.test_empty_token_is_explicit_without_changing_legacy_call_behavior) ... ok
+test_existing_token_without_consumer_is_not_run (test_query_diagnostics.QueryDiagnosticsTests.test_existing_token_without_consumer_is_not_run) ... ok
+test_failed_consume_without_errno_does_not_reuse_stale_errno (test_query_diagnostics.QueryDiagnosticsTests.test_failed_consume_without_errno_does_not_reuse_stale_errno) ... ok
+test_flags_are_reported_as_applied_only_when_setter_runs (test_query_diagnostics.QueryDiagnosticsTests.test_flags_are_reported_as_applied_only_when_setter_runs) ... ok
+test_no_token_is_not_a_consume_failure (test_query_diagnostics.QueryDiagnosticsTests.test_no_token_is_not_a_consume_failure) ... ok
+test_real_minus_five_result_is_distinct_from_not_run_sentinel (test_query_diagnostics.QueryDiagnosticsTests.test_real_minus_five_result_is_distinct_from_not_run_sentinel) ... ok
+test_zero_handle_is_success_but_does_not_claim_write_access (test_query_diagnostics.QueryDiagnosticsTests.test_zero_handle_is_success_but_does_not_claim_write_access) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.288s
+
+OK

@@ -362,12 +362,21 @@ static int64_t bq_query_escape(uint64_t cls, NSString *ident, BOOL group,
     if (!q) return -2;
     g.set_class(q, cls);
     xpc_object_t x = p_xpc_string_create ? p_xpc_string_create(ident.UTF8String) : NULL;
-    if (group && g.set_group_ids) g.set_group_ids(q, x);
-    else if (g.set_ids) g.set_ids(q, x);
-    else if (g.set_group_ids) g.set_group_ids(q, x);
+    const char *identifierAPI = "unavailable";
+    if (group && g.set_group_ids) {
+        g.set_group_ids(q, x);
+        identifierAPI = "group_ids";
+    } else if (g.set_ids) {
+        g.set_ids(q, x);
+        identifierAPI = "ids";
+    } else if (g.set_group_ids) {
+        g.set_group_ids(q, x);
+        identifierAPI = "group_ids_fallback";
+    }
     if (g.set_part) g.set_part(q, part);
     if (domain.length && g.set_domain) g.set_domain(q, domain.UTF8String);
-    if (g.set_flags) g.set_flags(q, flags);
+    BOOL flagsApplied = g.set_flags != NULL;
+    if (flagsApplied) g.set_flags(q, flags);
     if (x && p_xpc_release) p_xpc_release(x);
 
     void *res = g.get_one(q);
@@ -377,9 +386,34 @@ static int64_t bq_query_escape(uint64_t cls, NSString *ident, BOOL group,
         if (cp) path = [NSString stringWithUTF8String:cp];
     }
     char *tok = (res && g.copy_token) ? g.copy_token(res) : NULL;
-    int64_t h = (tok && g.consume) ? g.consume(tok) : -5;
-    BQLog(@"strategy %@: cls=%llu ident=%@ part=%llu result=%p path=%@ token=%s consume=%lld",
-          label, cls, ident, part, res, path ?: @"(null)", tok ? "YES" : "NO", (long long)h);
+    // -5 is a legacy application sentinel, not an errno or a consume result.
+    // Keep it for callers, but never present it as a call that did not happen.
+    int64_t h = -5;
+    BOOL consumeCalled = tok != NULL && g.consume != NULL;
+    const char *tokenState = !tok ? "missing" : (tok[0] ? "present" : "empty");
+    const char *outcome = !tok ? "no_token" : "consume_unavailable";
+    NSString *consumeResult = @"not_run";
+    NSString *consumeErrno = @"not_run";
+    if (consumeCalled) {
+        int savedErrno = errno;
+        errno = 0;
+        h = g.consume(tok);
+        int callErrno = errno;
+        errno = savedErrno;
+        consumeResult = [NSString stringWithFormat:@"%lld", (long long)h];
+        consumeErrno = [NSString stringWithFormat:@"%d", h < 0 ? callErrno : 0];
+        outcome = h < 0 ? "consume_failed" : "consumed";
+    }
+    // A nonnegative extension handle does not establish writable access.
+    // Log only token presence; the token contents are an authorization secret.
+    BQLog(@"strategy %@: cls=%llu ident=%@ identifier_api=%s part=%llu domain=%@ "
+           "flags=0x%016llx flags_applied=%s result=%p path=%@ "
+           "token_state=%s consume_called=%s consume_result=%@ consume_errno=%@ "
+           "outcome=%s write_access=unverified",
+          label, cls, ident, identifierAPI, part, domain ?: @"(none)",
+          (unsigned long long)flags, flagsApplied ? "YES" : "NO", res,
+          path ?: @"(null)", tokenState, consumeCalled ? "YES" : "NO",
+          consumeResult, consumeErrno, outcome);
     if (!res) bq_log_query_error(q, label);
     if (tok) free(tok);
     g.query_free(q);

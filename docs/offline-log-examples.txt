@@ -1,0 +1,25 @@
+SYNTHETIC OFFLINE FIXTURES - not device logs
+
+legacy_handle=-5 calls=0 seen_flags=0x0000000800000000 out=unset
+strategy offline: cls=7 ident=group.offline.fixture identifier_api=group_ids part=3 domain= flags=0x0000000800000000 flags_applied=YES result=0x2 path=/offline/fixture token_state=missing consume_called=NO consume_result=not_run consume_errno=not_run outcome=no_token write_access=unverified
+
+legacy_handle=-5 calls=0 seen_flags=0x0000000800000000 out=unset
+strategy offline: cls=7 ident=group.offline.fixture identifier_api=group_ids part=3 domain= flags=0x0000000800000000 flags_applied=YES result=0x2 path=/offline/fixture token_state=present consume_called=NO consume_result=not_run consume_errno=not_run outcome=consume_unavailable write_access=unverified
+
+legacy_handle=-1 calls=1 seen_flags=0x0000000800000000 out=unset
+strategy offline: cls=7 ident=group.offline.fixture identifier_api=group_ids part=3 domain= flags=0x0000000800000000 flags_applied=YES result=0x2 path=/offline/fixture token_state=present consume_called=YES consume_result=-1 consume_errno=1 outcome=consume_failed write_access=unverified
+
+legacy_handle=0 calls=1 seen_flags=0x0000000800000000 out=set
+strategy offline: cls=7 ident=group.offline.fixture identifier_api=group_ids part=3 domain= flags=0x0000000800000000 flags_applied=YES result=0x2 path=/offline/fixture token_state=present consume_called=YES consume_result=0 consume_errno=0 outcome=consumed write_access=unverified
+
+legacy_handle=-1 calls=1 seen_flags=0x0000000800000000 out=unset
+strategy offline: cls=7 ident=group.offline.fixture identifier_api=group_ids part=3 domain= flags=0x0000000800000000 flags_applied=YES result=0x2 path=/offline/fixture token_state=empty consume_called=YES consume_result=-1 consume_errno=1 outcome=consume_failed write_access=unverified
+
+legacy_handle=42 calls=1 seen_flags=0x0000000000000000 out=set
+strategy offline: cls=7 ident=group.offline.fixture identifier_api=group_ids part=3 domain= flags=0x0000000800000000 flags_applied=NO result=0x2 path=/offline/fixture token_state=present consume_called=YES consume_result=42 consume_errno=0 outcome=consumed write_access=unverified
+
+legacy_handle=-1 calls=1 seen_flags=0x0000000800000000 out=unset
+strategy offline: cls=7 ident=group.offline.fixture identifier_api=group_ids part=3 domain= flags=0x0000000800000000 flags_applied=YES result=0x2 path=/offline/fixture token_state=present consume_called=YES consume_result=-1 consume_errno=0 outcome=consume_failed write_access=unverified
+
+legacy_handle=-5 calls=1 seen_flags=0x0000000800000000 out=unset
+strategy offline: cls=7 ident=group.offline.fixture identifier_api=group_ids part=3 domain= flags=0x0000000800000000 flags_applied=YES result=0x2 path=/offline/fixture token_state=present consume_called=YES consume_result=-5 consume_errno=13 outcome=consume_failed write_access=unverified

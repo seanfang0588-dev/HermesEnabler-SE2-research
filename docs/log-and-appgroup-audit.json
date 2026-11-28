@@ -1,0 +1,140 @@
+{
+  "original_log": {
+    "source": "https://github.com/user-attachments/files/34885657/bqtool.log",
+    "report_context": "https://github.com/pookjw/HermesEnabler/issues/90#issuecomment-6900665541",
+    "sha256": "9b9744804066c3d2cec9cf558ebd83ddbeae14617a441e2100ed5a3c1c660261",
+    "lines": 2499,
+    "strategy_entries": 1560,
+    "rounds": 156,
+    "each_of_10_strategy_labels_repeated": 156,
+    "token_yes": 0,
+    "token_no": 1560,
+    "consume_minus5": 1560,
+    "flags_logged": false,
+    "model_logged": false,
+    "build_logged": false,
+    "model_and_version_provenance": "SE2 and watchOS26.6.1 from public reporter; log itself labels version iOS26.6.1 and contains no hardware ID or 23U95. This is not our own watch measurement.",
+    "signed_entitlements_available": false,
+    "sanitized_identifiers": true
+  },
+  "classification": {
+    "confirmed": "All recorded calls lacked a token; under the matching-source ternary, consume was not called and -5 is application sentinel. Some class2 queries report ENOENT (2), not EPERM.",
+    "settings": "App Group ID and container root are nonempty; core init succeeds. No obvious missing-group setup proven. Template group resolves to group.com.example.HermesEnabler; public log group differs but is sanitized and custom signed groups are valid, so not a proven misconfiguration.",
+    "system_rejection": "Class12 result=nil and token absent, class7/13 return container objects without token. This establishes query/token failure, not exact denial cause, writable-open denial, or proof of a particular private-entitlement rule on SE2.",
+    "unknown": [
+      "Actual signed app entitlements and provisioning profile",
+      "Exact source revision and flags used by the reporter binary",
+      "MCM server denial reason / sandbox policy for that SE2",
+      "Actual writable-open permission: no writable-open probe in this log",
+      "Whether 23U95 is the precise build: version/report context only"
+    ]
+  },
+  "poc_comparison": [
+    {
+      "name": "Geod-MCM",
+      "entry": "class12 / com.apple.geod / identifiers / part3 / flags0x8100000000",
+      "log_evidence_lines": [
+        18,
+        2498
+      ],
+      "stage": "No container result or token in SE2 log; activation and O_RDWR not reached by this logged route.",
+      "difference": "Canonical PoC uses six-dot relative domain; reference Hermes uses twelve-dot plus absolute suffix. Both normalize to same target under known base, but lexical acceptance is not verified."
+    },
+    {
+      "name": "worse_query",
+      "entry": "class7 / controlled AppGroup / group identifiers / part3 / Caches symlink",
+      "log_evidence_lines": [
+        2,
+        4,
+        5
+      ],
+      "stage": "Class7 result object can exist but token absent; consumer not reached.",
+      "flags": "PoC alternate0x0800000000 matches reference Hermes OS26 first choice. PoC regular0x8000000000 differs from reference Hermes fallback0x8100000000. Raw log records neither; cannot certify every flag was actually tested."
+    },
+    {
+      "name": "InstallCoordination",
+      "entry": "class13 / systemgroup.com.apple.installcoordinationd / flags0x8100000000 / three daemon-state domains",
+      "log_evidence_lines": [
+        17
+      ],
+      "stage": "Not tested by this log. class13-direct targets MobileGestalt group, not InstallCoordination. Entry-directory writes and daemon promise consumption unverified on SE2."
+    }
+  ],
+  "offline_checks": {
+    "whole_log_parsed": true,
+    "hex_alias_equivalence": true,
+    "posix_path_normalization_only": true,
+    "configuration_template_parsed": true,
+    "target_runtime_permission_tested": false
+  },
+  "source_pins": [
+    {
+      "repo": "0xjohnnydev/Geod-MCM-PoC",
+      "commit": "1d64e79d326dd8643a7b70dc1899dd3c07f69591",
+      "files": [
+        {
+          "path": "README.md",
+          "blob": "30ba33b7e8346d3176bb64309f6309c9113c6b95"
+        },
+        {
+          "path": "poc.m",
+          "blob": "0c2960c4f7b218d4bb4d3a7c235554327216f2cd"
+        }
+      ]
+    },
+    {
+      "repo": "0xjohnnydev/InstallCoordination-PoC",
+      "commit": "a71ecba25aecd85f1bd8b7c94e045d11e5f7ba8d",
+      "files": [
+        {
+          "path": "README.md",
+          "blob": "87f5cdfbb1db32857949917ae1cca5cb1abe6d90"
+        },
+        {
+          "path": "poc.m",
+          "blob": "e8b569af407d464bf3a4a64b4fe806b4bd2ba415"
+        },
+        {
+          "path": "promise_graph.m",
+          "blob": "65f55ce4f7c8fee2b5ebe460cbbb876eecff5359"
+        }
+      ]
+    },
+    {
+      "repo": "forcequitOS/worse_query",
+      "commit": "d1540e20cd82b974d891e0551ced6d6aeb570ac2",
+      "files": [
+        {
+          "path": "README.md",
+          "blob": "11591dbec0a2715360c20550ec177a9fe01856b9"
+        },
+        {
+          "path": "worse_query/pathleak.h",
+          "blob": "538eef8a2b1e5370f605cc42fc484c5ba1c626ce"
+        },
+        {
+          "path": "worse_query/pathleak.m",
+          "blob": "80de585156d02ebb8c654d12a4dc4ca8599eaed9"
+        },
+        {
+          "path": "worse_query/worse_query-Bridging-Header.h",
+          "blob": "62284d52228300e60a8390181fb444ffd0fc1f32"
+        },
+        {
+          "path": "worse_query/worse_query.entitlements",
+          "blob": "d68a63b94fbb1b19aa7013c3daec5bfa81dd4a64"
+        },
+        {
+          "path": "worse_query/worse_query.h",
+          "blob": "0275bb9959889f266ec4601c64aa55ec821dca13"
+        },
+        {
+          "path": "worse_query/worse_query.m",
+          "blob": "cba035acba4c7a5cdaf3d33024e9198dd40f04ef"
+        }
+      ]
+    }
+  ],
+  "watch_touched": false,
+  "permission_bypass_claim": false
+}

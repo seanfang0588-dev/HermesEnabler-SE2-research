@@ -1,0 +1,85 @@
+test_called_consumer_failure_records_real_result_and_errno (test_query_diagnostics.QueryDiagnosticsTests.test_called_consumer_failure_records_real_result_and_errno) ... FAIL
+test_empty_token_is_explicit_without_changing_legacy_call_behavior (test_query_diagnostics.QueryDiagnosticsTests.test_empty_token_is_explicit_without_changing_legacy_call_behavior) ... FAIL
+test_existing_token_without_consumer_is_not_run (test_query_diagnostics.QueryDiagnosticsTests.test_existing_token_without_consumer_is_not_run) ... FAIL
+test_failed_consume_without_errno_does_not_reuse_stale_errno (test_query_diagnostics.QueryDiagnosticsTests.test_failed_consume_without_errno_does_not_reuse_stale_errno) ... FAIL
+test_flags_are_reported_as_applied_only_when_setter_runs (test_query_diagnostics.QueryDiagnosticsTests.test_flags_are_reported_as_applied_only_when_setter_runs) ... FAIL
+test_no_token_is_not_a_consume_failure (test_query_diagnostics.QueryDiagnosticsTests.test_no_token_is_not_a_consume_failure) ... FAIL
+test_real_minus_five_result_is_distinct_from_not_run_sentinel (test_query_diagnostics.QueryDiagnosticsTests.test_real_minus_five_result_is_distinct_from_not_run_sentinel) ... FAIL
+test_zero_handle_is_success_but_does_not_claim_write_access (test_query_diagnostics.QueryDiagnosticsTests.test_zero_handle_is_success_but_does_not_claim_write_access) ... FAIL
+
+======================================================================
+FAIL: test_called_consumer_failure_records_real_result_and_errno (test_query_diagnostics.QueryDiagnosticsTests.test_called_consumer_failure_records_real_result_and_errno)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/c1_studio/Documents/Codex/2026-11-09/wo/outputs/HermesEnabler-logfix-20261128/tests/test_query_diagnostics.py", line 109, in test_called_consumer_failure_records_real_result_and_errno
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'consume_called=YES' not found in 'legacy_handle=-1 calls=1 seen_flags=0x0000000800000000 out=unset\nstrategy offline: cls=7 ident=group.offline.fixture part=3 result=0x2 path=/offline/fixture token=YES consume=-1\n'
+
+======================================================================
+FAIL: test_empty_token_is_explicit_without_changing_legacy_call_behavior (test_query_diagnostics.QueryDiagnosticsTests.test_empty_token_is_explicit_without_changing_legacy_call_behavior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/c1_studio/Documents/Codex/2026-11-09/wo/outputs/HermesEnabler-logfix-20261128/tests/test_query_diagnostics.py", line 125, in test_empty_token_is_explicit_without_changing_legacy_call_behavior
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'token_state=empty' not found in 'legacy_handle=-1 calls=1 seen_flags=0x0000000800000000 out=unset\nstrategy offline: cls=7 ident=group.offline.fixture part=3 result=0x2 path=/offline/fixture token=YES consume=-1\n'
+
+======================================================================
+FAIL: test_existing_token_without_consumer_is_not_run (test_query_diagnostics.QueryDiagnosticsTests.test_existing_token_without_consumer_is_not_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/c1_studio/Documents/Codex/2026-11-09/wo/outputs/HermesEnabler-logfix-20261128/tests/test_query_diagnostics.py", line 104, in test_existing_token_without_consumer_is_not_run
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'token_state=present' not found in 'legacy_handle=-5 calls=0 seen_flags=0x0000000800000000 out=unset\nstrategy offline: cls=7 ident=group.offline.fixture part=3 result=0x2 path=/offline/fixture token=YES consume=-5\n'
+
+======================================================================
+FAIL: test_failed_consume_without_errno_does_not_reuse_stale_errno (test_query_diagnostics.QueryDiagnosticsTests.test_failed_consume_without_errno_does_not_reuse_stale_errno)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/c1_studio/Documents/Codex/2026-11-09/wo/outputs/HermesEnabler-logfix-20261128/tests/test_query_diagnostics.py", line 136, in test_failed_consume_without_errno_does_not_reuse_stale_errno
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'consume_called=YES' not found in 'legacy_handle=-1 calls=1 seen_flags=0x0000000800000000 out=unset\nstrategy offline: cls=7 ident=group.offline.fixture part=3 result=0x2 path=/offline/fixture token=YES consume=-1\n'
+
+======================================================================
+FAIL: test_flags_are_reported_as_applied_only_when_setter_runs (test_query_diagnostics.QueryDiagnosticsTests.test_flags_are_reported_as_applied_only_when_setter_runs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/c1_studio/Documents/Codex/2026-11-09/wo/outputs/HermesEnabler-logfix-20261128/tests/test_query_diagnostics.py", line 131, in test_flags_are_reported_as_applied_only_when_setter_runs
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'flags_applied=YES' not found in 'legacy_handle=0 calls=1 seen_flags=0x0000000800000000 out=set\nstrategy offline: cls=7 ident=group.offline.fixture part=3 result=0x2 path=/offline/fixture token=YES consume=0\n'
+
+======================================================================
+FAIL: test_no_token_is_not_a_consume_failure (test_query_diagnostics.QueryDiagnosticsTests.test_no_token_is_not_a_consume_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/c1_studio/Documents/Codex/2026-11-09/wo/outputs/HermesEnabler-logfix-20261128/tests/test_query_diagnostics.py", line 99, in test_no_token_is_not_a_consume_failure
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'token_state=missing' not found in 'legacy_handle=-5 calls=0 seen_flags=0x0000000800000000 out=unset\nstrategy offline: cls=7 ident=group.offline.fixture part=3 result=0x2 path=/offline/fixture token=NO consume=-5\n'
+
+======================================================================
+FAIL: test_real_minus_five_result_is_distinct_from_not_run_sentinel (test_query_diagnostics.QueryDiagnosticsTests.test_real_minus_five_result_is_distinct_from_not_run_sentinel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/c1_studio/Documents/Codex/2026-11-09/wo/outputs/HermesEnabler-logfix-20261128/tests/test_query_diagnostics.py", line 120, in test_real_minus_five_result_is_distinct_from_not_run_sentinel
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'consume_called=YES' not found in 'legacy_handle=-5 calls=1 seen_flags=0x0000000800000000 out=unset\nstrategy offline: cls=7 ident=group.offline.fixture part=3 result=0x2 path=/offline/fixture token=YES consume=-5\n'
+
+======================================================================
+FAIL: test_zero_handle_is_success_but_does_not_claim_write_access (test_query_diagnostics.QueryDiagnosticsTests.test_zero_handle_is_success_but_does_not_claim_write_access)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/c1_studio/Documents/Codex/2026-11-09/wo/outputs/HermesEnabler-logfix-20261128/tests/test_query_diagnostics.py", line 114, in test_zero_handle_is_success_but_does_not_claim_write_access
+    self.assertIn(item, out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'consume_called=YES' not found in 'legacy_handle=0 calls=1 seen_flags=0x0000000800000000 out=set\nstrategy offline: cls=7 ident=group.offline.fixture part=3 result=0x2 path=/offline/fixture token=YES consume=0\n'
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.479s
+
+FAILED (failures=8)

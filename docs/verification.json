@@ -1,0 +1,17 @@
+{
+  "baseline": "f428f91d7270f53f738429a17fb6a5d51f924284",
+  "modified_existing_files": [
+    "HermesEnabler2/BQCore.m"
+  ],
+  "baseline_red": "8 expected assertion failures; no compile errors",
+  "query_diagnostic_tests_passed": 8,
+  "existing_layout_tests": "passed",
+  "existing_c_recovery_tests": "passed",
+  "patch_check": "passed and applied source matches delivered files",
+  "compiler": "macOS clang, -Wall -Wextra -Werror, Foundation",
+  "runtime": "Only query function using offline MCM substitutes; no real MCM APIs, symlinks, target write probes or device connection",
+  "watchos_app_build": "not performed; full Xcode/watchOS SDK unavailable",
+  "app_group": "No proven missing group; signed app/profile unavailable. Sanitized public IDs cannot justify changing settings.",
+  "write_permission": "unverified",
+  "patch_sha256": "3fe78166018fbd7bdff151a44d10349b9c2f54fef88d5271294596f58f39bd89"
+}
